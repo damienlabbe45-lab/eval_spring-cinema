@@ -36,21 +36,6 @@ public class PaginatorApp {
         setTotal_page(total_page);
     }
 
-    public PaginatorApp(int number, int total_page, boolean bool) {
-        if(bool){
-            setCurrent_page(number);
-        }
-        else{
-            setSize(number);
-        }
-
-        setTotal_page(total_page);
-    }
-
-    public PaginatorApp(int total_page) {
-        setTotal_page(total_page);
-    }
-
     public <T> Page<T> navigate(Function<Pageable, Page<T>> fetcher, int page) {
         setCurrent_page(page);
         Page<T> result = fetcher.apply(PageRequest.of(current_page, size, Sort.by("id")));
