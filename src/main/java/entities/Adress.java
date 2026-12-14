@@ -17,13 +17,13 @@ public class Adress {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long addressId;
 
     @NotBlank(message = "La ville est obligatoire")
     @Column(nullable = false)
     private String city;
 
-    @OneToMany
+    @OneToMany(mappedBy = "adress")
     List<Cinema> cinemas;
 
     @NotBlank(message = "Le numéro et la rue /avenue/ boulevard est obligatoire")
@@ -32,15 +32,11 @@ public class Adress {
             message = "il doit avoir le numéro"
     )
     @Pattern(
-            regexp = "^(?=(?:.*[!@#$%^&*()_+\\-=\\[\\]{};':\"|,.<>/?~]){1,}).+$",
-            message = "il doit avoir un espace au moins"
-    )
-    @Pattern(
             regexp = "^(?=.*[a-z]).+$",
             message = "La rue doit contenir au moins 1 minuscule"
     )
     @Pattern(
-            regexp = "^(?=(?:.*\\d){1,}).+ +.*[a-z]) ",
+            regexp = "^\\d+\\s+.*[a-zàâäéèêëîïôöùûüç].*",
             message = "La rue/ boulevard doit suivre numéro puis espace ouis caractères"
     )
     @Column(nullable = false)
@@ -48,7 +44,7 @@ public class Adress {
 
     @NotBlank(message = "Le numéro et la rue /avenue/ boulevard est obligatoire")
     @Pattern(
-            regexp = "^(?=(?:\\d){5})",
+            regexp = "^\\d{5}$",
             message = "il doit avoir 5 chiffres au code postal"
     )
     @Column(nullable = false, length = 5)
