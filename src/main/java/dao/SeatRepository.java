@@ -9,6 +9,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface SeatRepository extends CrudRepository<Seat, Long> {
 
+    Seat findSeatById(long id);
+
     @Transactional
     @Modifying
     @Query(nativeQuery = true, value = "INSERT IGNORE INTO seat(seat_column, seat_row)" +
