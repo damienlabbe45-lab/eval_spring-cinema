@@ -1,0 +1,31 @@
+package controller;
+
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import service.CinemaService;
+
+@Controller
+public class CinemaControllerDisplay extends CinemaBaseController{
+
+    public CinemaControllerDisplay(CinemaService cinemaService) {
+        super(cinemaService);
+    }
+
+    @GetMapping("/update_size")
+    public String updatesize(@RequestParam(name = "size", defaultValue = "5") int newSize){
+        setSize(newSize);
+        return "redirect:/cinema";
+    }
+
+    @GetMapping("/cinema")
+    public String cinema(Model model,
+                         @RequestParam(name = "page", defaultValue = "0") int page){
+        model.addAttribute("listCinema",
+                cinemaService.findAll(size, page));
+        model.addAttribute("size", size);
+        return "cinema";
+    }
+}
