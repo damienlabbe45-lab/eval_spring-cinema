@@ -24,7 +24,7 @@ public interface MovieScheduleRepository extends JpaRepository<MovieSchedule, Mo
 
     @Transactional
     @Modifying
-    void deleteMovieScheduleByMovieIdAndMovieTheaterAndSchedule(long movie_id,
+    void deleteMovieScheduleByMovieAndMovieTheaterAndSchedule(long movie_id,
                                                                 long movieTheater,
                                                                 LocalDateTime schedule);
 
