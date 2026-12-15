@@ -10,7 +10,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface CinemaRepository extends JpaRepository<Cinema,Long> {
-    Cinema findCinemaByCinemaId(long cinemaId);
+    Cinema findCinemaByCinemaID(long cinemaId);
+
+    Page<Cinema> findCinemaAll(Pageable pageable);
 
     Page<Cinema> findByAdress_City(String city, Pageable pageable);
 
