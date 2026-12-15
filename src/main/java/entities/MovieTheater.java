@@ -2,7 +2,7 @@ package entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,16 +12,22 @@ import java.util.List;
         uniqueConstraints = {
                 @UniqueConstraint(name = "uniquemovietheater", columnNames = {"cinema_cinemaid",
                         "movie_theater_name"})
+        },
+        check = {
+                @CheckConstraint(name = "numberseatspositif", constraint = "number_of_seats > 1")
         }
 )
 public class MovieTheater {
+    public Long getMovieTheaterId() {
+        return movieTheaterId;
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long movieTheaterId;
 
-    @NotNull
     @Column(nullable = false)
+    @Positive
     private int numberOfSeats;
 
     @NotBlank
