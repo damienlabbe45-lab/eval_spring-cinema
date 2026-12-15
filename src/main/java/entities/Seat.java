@@ -60,4 +60,9 @@ public class Seat {
     public void setMovieTheater(List<MovieTheater> movieTheater) {
         this.movieTheater = movieTheater;
     }
+
+    @Override
+    public String toString() {
+        return  rows + " " + columns ;
+    }
 }
