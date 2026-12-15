@@ -26,6 +26,10 @@ public class Movie {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long movieId;
 
+    public Long getMovieId() {
+        return movieId;
+    }
+
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MovieSchedule> movieSchedules = new ArrayList<>();
 
