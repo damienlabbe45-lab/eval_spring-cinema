@@ -12,8 +12,6 @@ import org.springframework.data.repository.query.Param;
 public interface CinemaRepository extends JpaRepository<Cinema,Long> {
     Cinema findCinemaByCinemaID(long cinemaId);
 
-    Page<Cinema> findCinemaAll(Pageable pageable);
-
     Page<Cinema> findByAdress_City(String city, Pageable pageable);
 
     @Query(nativeQuery = true, value = "SELECT DISTINCT cinema.* FROM cinema JOIN movietheater ON " +
