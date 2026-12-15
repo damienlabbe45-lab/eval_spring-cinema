@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/common :: head('Distopia — Cinémas')}"></head>
+
+<body>
+
+<div th:replace="~{fragments/common :: navbar('cinema')}"></div>
+
+<main class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Cinémas</h1>
+    </div>
+
+    <!-- Barre de recherche + sélecteur de taille -->
+    <div th:replace="~{fragments/common_paginator :: searchBar}"></div>
+    <div th:replace="~{fragments/common_paginator :: pageSizeForm}"></div>
+
+    <!-- Tableau des cinémas paginés -->
+    <div class="table-responsive" th:if="${listCinema != null and !listCinema.isEmpty()}">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>Nom</th>
+                <th>Adresse</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cinema : ${listCinema.content}">
+                <td th:text="${cinema.cinemaName}">Nom cinéma</td>
+                <td th:text="${cinema.adress.toString()}">Adresse</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="alert alert-info" th:if="${listCinema == null or listCinema.isEmpty()}">
+        Aucun cinéma trouvé.
+    </div>
+
+    <!-- Navigation de pagination -->
+    <nav aria-label="Pagination des cinémas" th:if="${listCinema != null and listCinema.totalPages > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${listCinema.first} ? 'disabled'">
+                <a class="page-link"
+                   th:href="@{/cinema(page=${listCinema.number - 1}, keyword=${keyword})}">
+                    Précédent
+                </a>
+            </li>
+
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, listCinema.totalPages - 1)}"
+                th:classappend="${i == listCinema.number} ? 'active'">
+                <a class="page-link"
+                   th:href="@{/cinema(page=${i}, keyword=${keyword})}"
+                   th:text="${i + 1}">1</a>
+            </li>
+
+            <li class="page-item" th:classappend="${listCinema.last} ? 'disabled'">
+                <a class="page-link"
+                   th:href="@{/cinema(page=${listCinema.number + 1}, keyword=${keyword})}">
+                    Suivant
+                </a>
+            </li>
+        </ul>
+    </nav>
+</main>
+
+</body>
+</html>
