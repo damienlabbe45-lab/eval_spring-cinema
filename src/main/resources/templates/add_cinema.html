@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/common :: head('Distopia — ajouter cinéma')}"></head>
+
+<body>
+
+<div th:replace="~{fragments/common :: navbar('addcinema')}"></div>
+
+<main class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Ajouter un cinéma</h1>
+    </div>
+
+    <div class="alert alert-danger" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/add_cinema}" th:object="${cinema}" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label for="cinemaName" class="form-label">Nom du cinéma</label>
+            <input type="text"
+                   id="cinemaName"
+                   class="form-control"
+                   th:field="*{cinemaName}"
+                   maxlength="50"
+                   required>
+            <div class="text-danger small" th:if="${#fields.hasErrors('cinemaName')}" th:errors="*{cinemaName}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label for="addressId" class="form-label">Adresse</label>
+            <select id="addressId" name="addressId" class="form-select" required>
+                <option value="">-- Choisir une adresse --</option>
+                <option th:each="adr : ${listAdress}"
+                        th:value="${adr.addressId}"
+                        th:text="${adr.toString()}">
+                    Adresse
+                </option>
+            </select>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a th:href="@{/cinema}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>
