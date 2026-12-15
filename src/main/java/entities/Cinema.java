@@ -2,16 +2,22 @@ package entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
 @Entity
+@Table(name = "Cinema",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uniquecinema", columnNames = {"cinema_name", "adress_address_id"})
+        }
+)
 public class Cinema {
 
-    @NotBlank
-    @Column(nullable = false)
-    @ManyToOne( cascade = CascadeType.ALL)
+    @NotNull
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(nullable = false)
     private Adress adress;
 
     @NotBlank
@@ -23,7 +29,7 @@ public class Cinema {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long cinemaID;
 
-    @OneToMany
+    @OneToMany(mappedBy = "cinema")
     List<MovieTheater> movieTheaters;
 
     public Cinema() {
