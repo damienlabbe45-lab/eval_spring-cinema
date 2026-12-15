@@ -13,6 +13,9 @@ import java.util.List;
         }
 )
 public class Seat {
+    public Long getId() {
+        return id;
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
