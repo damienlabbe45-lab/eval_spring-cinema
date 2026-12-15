@@ -9,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface AdressRepository extends JpaRepository<Adress,Long> {
 
-    Adress findAdressById(long id);
+    Adress findByAddressId(long id);
 
     @Transactional
     @Modifying
