@@ -2,6 +2,22 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 
+<div th:fragment="flashMessages">
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert"
+         th:if="${successMessage != null}">
+        <span th:text="${successMessage}">Message de confirmation</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+
+    <div class="alert alert-danger alert-dismissible fade show"
+         role="alert"
+         th:if="${errorMessage != null}">
+        <span th:text="${errorMessage}">Message d'erreur</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+</div>
+
 <div th:fragment="searchBar">
     <!-- Inclusion du fragment commun -->
 
