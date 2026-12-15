@@ -1,15 +1,15 @@
 package entities;
 
-
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "seat",
         uniqueConstraints = {
-                @UniqueConstraint(name = "uniqueseat", columnNames = {"rows", "columns"})
+                @UniqueConstraint(name = "uniqueseat", columnNames = {"seat_row", "seat_column"})
         }
 )
 public class Seat {
@@ -18,16 +18,16 @@ public class Seat {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Column(nullable = false)
+    @NotNull(message = "La rangée est obligatoire")
+    @Column(name = "seat_row", nullable = false)
     private char rows;
 
-    @NotBlank
-    @Column(nullable = false)
+    @NotNull(message = "La colonne est obligatoire")
+    @Column(name = "seat_column", nullable = false)
     private int columns;
 
-    @ManyToMany(cascade = CascadeType.ALL)
-    List<MovieTheater> movieTheater;
+    @ManyToMany
+    private List<MovieTheater> movieTheater = new ArrayList<>();
 
     public Seat() {
     }
@@ -51,5 +51,13 @@ public class Seat {
 
     public void setRows(char rows) {
         this.rows = rows;
+    }
+
+    public List<MovieTheater> getMovieTheater() {
+        return movieTheater;
+    }
+
+    public void setMovieTheater(List<MovieTheater> movieTheater) {
+        this.movieTheater = movieTheater;
     }
 }
