@@ -36,14 +36,17 @@ public class PaginatorApp {
         setTotal_page(total_page);
     }
 
-    public <T> Page<T> navigate(Function<Pageable, Page<T>> fetcher, int page) {
+    public <T> Page<T> navigate(Function<Pageable, Page<T>> fetcher, int page, String sortBy) {
         setCurrent_page(page);
-        Page<T> result = fetcher.apply(PageRequest.of(current_page, size, Sort.by("id")));
+        Sort sort = (sortBy != null && !sortBy.isBlank()) ? Sort.by(sortBy) : Sort.unsorted();
+        Pageable pageable = PageRequest.of(current_page, size, sort);
+        Page<T> result = fetcher.apply(pageable);
         setTotal_page(result.getTotalPages());
 
         if (result.getTotalPages() > 0 && current_page >= result.getTotalPages()) {
             current_page = result.getTotalPages() - 1;
-            result = fetcher.apply(PageRequest.of(current_page, size, Sort.by("id")));
+            pageable = PageRequest.of(current_page, size, sort);
+            result = fetcher.apply(pageable);
         }
 
         return result;
