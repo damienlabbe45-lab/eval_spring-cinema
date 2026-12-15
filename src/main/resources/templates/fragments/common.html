@@ -14,6 +14,7 @@
         <a class="navbar-brand fw-bold" th:href="@{/cinema}"> Distopia</a>
         <div class="navbar-nav d-flex flex-row gap-3">
             <a class="nav-link" th:if="${currentPage != 'cinema'}" th:href="@{/cinema}">cinémas</a>
+            <a class="nav-link" th:if="${currentPage != 'add_cinema'}" th:href="@{/add_cinema}">ajouter cinémas</a>
         </div>
     </div>
 </nav>
