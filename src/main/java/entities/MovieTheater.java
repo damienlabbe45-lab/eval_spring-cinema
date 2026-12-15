@@ -1,8 +1,8 @@
 package entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ public class MovieTheater {
     private Long movieTheaterId;
 
     @Column(nullable = false)
-    @Positive
+    @Min(2)
     private int numberOfSeats;
 
     @NotBlank
