@@ -1,10 +1,12 @@
 package controller;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import service.CinemaService;
 
+@Controller
 public class CinemaController extends PaginatorController{
 
     private final CinemaService cinemaService ;
@@ -13,7 +15,7 @@ public class CinemaController extends PaginatorController{
         this.cinemaService = cinemaService;
     }
 
-    @GetMapping("/updatesize")
+    @GetMapping("/update_size")
     public String updatesize(@RequestParam(name = "size", defaultValue = "5") int newSize){
         setSize(newSize);
         return "redirect:/cinema";
@@ -23,9 +25,8 @@ public class CinemaController extends PaginatorController{
     public String cinema(Model model,
                          @RequestParam(name = "page", defaultValue = "0") int page){
         model.addAttribute("listCinema",
-                cinemaService.findAll(page, size));
+                cinemaService.findAll(size, page));
         model.addAttribute("size", size);
         return "cinema";
-
     }
 }
