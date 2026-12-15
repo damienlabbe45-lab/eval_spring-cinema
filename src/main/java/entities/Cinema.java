@@ -20,6 +20,10 @@ public class Cinema {
     @JoinColumn(nullable = false)
     private Adress adress;
 
+    public Long getCinemaID() {
+        return cinemaID;
+    }
+
     @NotBlank
     @Size(min = 1, max = 50)
     @Column(nullable = false)
