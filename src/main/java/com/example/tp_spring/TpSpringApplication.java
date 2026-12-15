@@ -14,7 +14,7 @@ import java.util.List;
 
 
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.example.tp_spring", "controller", "service"})
 @EntityScan(basePackages = "entities")
 @EnableJpaRepositories(basePackages = "dao")
 public class TpSpringApplication implements CommandLineRunner {
