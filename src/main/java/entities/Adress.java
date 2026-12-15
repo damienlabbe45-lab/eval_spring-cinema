@@ -19,6 +19,10 @@ public class Adress {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long addressId;
 
+    public Long getAddressId() {
+        return addressId;
+    }
+
     @NotBlank(message = "La ville est obligatoire")
     @Column(nullable = false)
     private String city;
