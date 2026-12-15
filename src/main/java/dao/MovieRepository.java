@@ -10,6 +10,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface MovieRepository extends JpaRepository<Movie, Long> {
+    Movie findMovieById(long id);
+
     @Query(nativeQuery = true, value = "SELECT movie.* FROM movie " +
             "JOIN movie_schedule ON movie.movie_id = movie_schedule.movie_id " +
             "JOIN movietheater ON movie_schedule.movie_theater_id = movietheater.movie_theater_id " +
