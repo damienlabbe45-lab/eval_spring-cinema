@@ -8,10 +8,11 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface MovieTheaterRepository extends JpaRepository<MovieTheater,Long> {
+    MovieTheater findMovieTheaterById(long id);
 
     @Transactional
     @Modifying
-    void deleteMovieTheaterById(@Param("id") Long id);
+    void deleteMovieTheaterById(@Param("id") long id);
 
     @Transactional
     @Modifying
