@@ -1,5 +1,8 @@
 package com.example.tp_spring;
 
+import dao.AdressRepository;
+import dao.CinemaRepository;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
@@ -14,10 +17,19 @@ import java.util.List;
 @SpringBootApplication
 @EntityScan(basePackages = "entities")
 @EnableJpaRepositories(basePackages = "dao")
-public class TpSpringApplication {
+public class TpSpringApplication implements CommandLineRunner {
+
+    private final AdressRepository adressRepository;
+    private final CinemaRepository cinemaRepository;
+
+    public TpSpringApplication(AdressRepository adressRepository, CinemaRepository cinemaRepository) {
+        this.adressRepository = adressRepository;
+        this.cinemaRepository = cinemaRepository;
+    }
 
     public static void main(String[] args) {
         loadDotEnv();
+
         SpringApplication.run(TpSpringApplication.class, args);
     }
 
@@ -54,6 +66,17 @@ public class TpSpringApplication {
                 }
             }
         }
+    }
+
+    public void run(String... strings) {
+        adressRepository.insertAdress("Paris", "25 rue des ulcères", "75100");
+        adressRepository.insertAdress("Toulouse", "25 rue Jean Moulin", "31500");
+        adressRepository.insertAdress("Brest", "25 rue des Martyrs", "98765");
+        adressRepository.insertAdress("Bagnac", "25 rue Général De Gaulle", "75456");
+        cinemaRepository.insertCinema("Cinéma Toulouse", 1L);
+        cinemaRepository.insertCinema("Cinéma Paris", 2L);
+        cinemaRepository.insertCinema("Cinéma Bagnac", 4L);
+        cinemaRepository.insertCinema("Cinéma Brest", 3L);
     }
 
 }
