@@ -8,6 +8,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import utils.PaginatorApp;
 
+import java.util.List;
+
 @Service
 public class CinemaService {
     private final CinemaRepository cinemaRepository;
@@ -57,8 +59,8 @@ public class CinemaService {
         return null;
     }
 
-    public void addCinema(Cinema cinema){
-        cinemaRepository.insertCinema(cinema.getCinemaName(), cinema.getAdress().getAddressId());
+    public void addCinema(String cinemaName, Long addressId) {
+        cinemaRepository.insertCinema(cinemaName, addressId);
     }
 
     public void addAdress(Adress adress){
@@ -79,6 +81,8 @@ public class CinemaService {
                 cinema.getAdress().getAddressId()
         );
     }
-
+    public List<Adress> findAllAdresses() {
+        return adressRepository.findAll();
+    }
 
 }
