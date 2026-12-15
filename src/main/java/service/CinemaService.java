@@ -19,6 +19,12 @@ public class CinemaService {
         this.adressRepository = adressRepository;
     }
 
+    public Page<Cinema> findAll(int size, int page) {
+        PaginatorApp paginator = new PaginatorApp(page, 0, size);
+        return paginator.navigate(pageable ->
+                cinemaRepository.findCinemaAll(pageable), page);
+    }
+
     public Page<Cinema> findCity(String city, int page, int size) {
         PaginatorApp paginator = new PaginatorApp(page, 0,  size);
         return paginator.navigate(pageable -> cinemaRepository.findByAdress_City(city,
@@ -42,7 +48,7 @@ public class CinemaService {
     }
 
     public String deleteCinema(Long cinemaId){
-        Cinema cinema = cinemaRepository.findCinemaByCinemaId(cinemaId);
+        Cinema cinema = cinemaRepository.findCinemaByCinemaID(cinemaId);
         if(cinema != null){
             String details = cinema.toString();
             cinemaRepository.deleteById(cinemaId);
