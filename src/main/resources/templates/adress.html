@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/common :: head('Distopia — adresse cinéma')}"></head>
+
+<body>
+<div th:replace="~{fragments/common_paginator :: flashMessages}"></div>
+<div th:replace="~{fragments/common :: navbar('adress')}"></div>
+
+<main class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">adresses</h1>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label for="addressId" class="form-label">Adresse</label>
+        <select id="addressId" name="addressId" class="form-select" required onchange="syncAdressActions(this.value)">
+            <option value="">-- Choisir une adresse --</option>
+            <option th:each="adr : ${listAdress}"
+                    th:value="${adr.addressId}"
+                    th:text="${adr.toString()}">
+                Adresse
+            </option>
+        </select>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a id="editAdressLink"
+           th:href="@{/edit_adress}"
+           class="btn btn-warning btn-sm disabled"
+           aria-disabled="true">
+            Modifier
+        </a>
+
+        <form id="deleteAdressForm" th:action="@{/delete_adress}" method="post" class="d-inline">
+            <input type="hidden" id="deleteAddressId" name="addressId" value="">
+            <button id="deleteAdressBtn"
+                    type="submit"
+                    class="btn btn-danger btn-sm"
+                    disabled
+                    onclick="return confirm('Supprimer cette adresse ?');">
+                Supprimer
+            </button>
+        </form>
+    </div>
+</main>
+
+<script>
+    function syncAdressActions(selectedId) {
+        const editLink = document.getElementById('editAdressLink');
+        const deleteInput = document.getElementById('deleteAddressId');
+        const deleteBtn = document.getElementById('deleteAdressBtn');
+
+        if (!selectedId) {
+            editLink.href = '/edit_adress';
+            editLink.classList.add('disabled');
+            editLink.setAttribute('aria-disabled', 'true');
+
+            deleteInput.value = '';
+            deleteBtn.disabled = true;
+            return;
+        }
+
+        editLink.href = '/edit_adress?addressId=' + encodeURIComponent(selectedId);
+        editLink.classList.remove('disabled');
+        editLink.removeAttribute('aria-disabled');
+
+        deleteInput.value = selectedId;
+        deleteBtn.disabled = false;
+    }
+</script>
+</body>
+</html>
