@@ -27,16 +27,10 @@ public class CinemaService {
                 page, "cinemaID");
     }
 
-    public Page<Cinema> findCity(String city, int page, int size) {
-        PaginatorApp paginator = new PaginatorApp(page, 0,  size);
-        return paginator.navigate(pageable -> cinemaRepository.findByAdress_City(city,
-                pageable), page, "cinemaID");
-    }
-
     public Page<Cinema> findCinema(String value, int page, int size) {
         PaginatorApp paginator = new PaginatorApp(page, 0,  size);
         return paginator.navigate( pageable -> cinemaRepository.findCinemaByNameOrOther(value,
-                pageable), page, "cinemaID");
+                pageable), page, null);
     }
 
     public String deleteAdress(Long id){
