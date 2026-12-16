@@ -14,7 +14,6 @@
 
     <!-- Barre de recherche + sélecteur de taille -->
     <div th:replace="~{fragments/common_paginator :: searchBar}"></div>
-    <div th:replace="~{fragments/common_paginator :: pageSizeForm}"></div>
 
     <!-- Tableau des cinémas paginés -->
     <div class="table-responsive" th:if="${listCinema != null and !listCinema.isEmpty()}">
@@ -23,17 +22,35 @@
             <tr>
                 <th>Nom</th>
                 <th>Adresse</th>
+                <th>Modifier</th>
+                <th>Supprimer</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="cinema : ${listCinema.content}">
                 <td th:text="${cinema.cinemaName}">Nom cinéma</td>
                 <td th:text="${cinema.adress.toString()}">Adresse</td>
+                <td>
+                    <a th:href="@{/edit_cinema(cinemaId=${cinema.cinemaID})}"
+                       class="btn btn-warning btn-sm">
+                        Modifier
+                    </a>
+                </td>
+                <td>
+                    <form th:action="@{/delete_cinema}" method="post" class="d-inline">
+                        <input type="hidden" name="cinemaId" th:value="${cinema.cinemaID}">
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Supprimer ce cinéma ?');">
+                            Supprimer
+                        </button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>
     </div>
-
+    <div th:replace="~{fragments/common_paginator :: pageSizeForm}"></div>
     <div class="alert alert-info" th:if="${listCinema == null or listCinema.isEmpty()}">
         Aucun cinéma trouvé.
     </div>
