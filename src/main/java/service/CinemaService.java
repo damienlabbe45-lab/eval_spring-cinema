@@ -37,7 +37,7 @@ public class CinemaService {
         Adress adress = adressRepository.findByAddressId(id);
         if(adress != null){
             String details = adress.toString();
-            adressRepository.deleteById(id);
+            adressRepository.deleteByAddressId(id);
             return details;
         }
         return null;
@@ -46,7 +46,7 @@ public class CinemaService {
     public String deleteCinema(Long cinemaId){
         Cinema cinema = cinemaRepository.findCinemaByCinemaID(cinemaId);
         if(cinema != null){
-            String details = cinema.toString();
+            String details = cinema.getCinemaName();
             cinemaRepository.deleteById(cinemaId);
             return details;
         }
@@ -79,4 +79,11 @@ public class CinemaService {
         return adressRepository.findAll();
     }
 
+    public String findNameCineema(Long cinemaId){
+        return cinemaRepository.findCinemaByCinemaID(cinemaId).getCinemaName();
+    }
+
+    public Cinema findCinemaById(Long cinemaId) {
+        return cinemaRepository.findCinemaByCinemaID(cinemaId);
+    }
 }
