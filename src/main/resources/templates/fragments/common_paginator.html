@@ -19,11 +19,8 @@
 </div>
 
 <div th:fragment="searchBar">
-    <!-- Inclusion du fragment commun -->
-
     <div class="mt-3">
-        <!-- Recherche -->
-        <form th:action="@{/}" method="get">
+        <form th:action="@{${searchAction}}" method="get">
             <div class="input-group mb-3">
                 <input id="keyword"
                        type="text"
@@ -51,6 +48,7 @@
                    min="2"
                    max="11"
                    th:value="${size}">
+            <input type="hidden" name="keyword" th:value="${keyword}">
             <button type="submit" class="btn btn-secondary">OK</button>
         </div>
     </form>
