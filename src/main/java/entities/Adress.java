@@ -91,4 +91,9 @@ public class Adress {
     public String toString() {
         return street + " " + city + " " + postalCode + " " ;
     }
+
+    public void setAddressId(Long addressId) {
+        this.addressId = addressId;
+        
+    }
 }
