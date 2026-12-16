@@ -17,7 +17,7 @@ public class Cinema {
 
     @NotNull
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(nullable = false)
+    @JoinColumn(nullable = false, unique = true)
     private Adress adress;
 
     public Long getCinemaID() {
@@ -58,5 +58,10 @@ public class Cinema {
 
     public void setAdress(Adress adress) {
         this.adress = adress;
+    }
+
+    public void setCinemaID(Long cinemaId) {
+        this.cinemaID = cinemaId;
+
     }
 }
