@@ -86,4 +86,7 @@ public class CinemaService {
     public Cinema findCinemaById(Long cinemaId) {
         return cinemaRepository.findCinemaByCinemaID(cinemaId);
     }
+    public Adress findAdressById(Long id) {
+        return adressRepository.findByAddressId(id);
+    }
 }
