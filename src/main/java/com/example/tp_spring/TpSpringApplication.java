@@ -73,6 +73,14 @@ public class TpSpringApplication implements CommandLineRunner {
         adressRepository.insertAdress("Toulouse", "25 rue Jean Moulin", "31500");
         adressRepository.insertAdress("Brest", "25 rue des Martyrs", "98765");
         adressRepository.insertAdress("Bagnac", "25 rue Général De Gaulle", "75456");
+        adressRepository.insertAdress("Lyon", "12 rue de la République", "69002");
+        adressRepository.insertAdress("Marseille", "48 avenue du Prado", "13008");
+        adressRepository.insertAdress("Nantes", "9 place Royale", "44000");
+        adressRepository.insertAdress("Strasbourg", "17 rue du Vieux-Marché-aux-Poissons", "67000");
+        adressRepository.insertAdress("Lille", "31 rue Faidherbe", "59800");
+        adressRepository.insertAdress("Bordeaux", "64 cours de l'Intendance", "33000");
+        adressRepository.insertAdress("Rennes", "14 rue Saint-Michel", "35000");
+        adressRepository.insertAdress("Montpellier", "22 place de la Comédie", "34000");
         cinemaRepository.insertCinema("Cinéma Toulouse", 1L);
         cinemaRepository.insertCinema("Cinéma Paris", 2L);
         cinemaRepository.insertCinema("Cinéma Bagnac", 4L);
