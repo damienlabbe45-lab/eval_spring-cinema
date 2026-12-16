@@ -14,12 +14,30 @@ public interface CinemaRepository extends JpaRepository<Cinema,Long> {
 
     Page<Cinema> findByAdress_City(String city, Pageable pageable);
 
-    @Query(nativeQuery = true, value = "SELECT DISTINCT cinema.* FROM cinema JOIN movietheater ON " +
-            "cinemaid = movietheaterid JOIN movieschedule ON movietheaterid = movietheaters JOIN  " +
-            "movie ON movieid = movietheaters WHERE cinema_name = :value OR movietheatername = :value" +
-            " OR title = :value")
-    Page<Cinema> findCinemaByNameOrOther(
-            @Param("value") String value, Pageable pageable);
+    @Query(
+            nativeQuery = true,
+            value = """
+SELECT DISTINCT cinema.*
+FROM cinema
+LEFT JOIN movietheater ON cinema.cinemaid = movietheater.cinema_cinemaid
+LEFT JOIN movie_schedule ON movietheater.movie_theater_id = movie_schedule.movie_theater_id
+LEFT JOIN movie ON movie_schedule.movie_id = movie.movie_id
+WHERE cinema.cinema_name LIKE CONCAT('%', :value, '%')
+   OR movietheater.movie_theater_name LIKE CONCAT('%', :value, '%')
+   OR movie.title LIKE CONCAT('%', :value, '%')
+ORDER BY cinema.cinemaid ASC""",
+            countQuery = """
+        SELECT COUNT(DISTINCT cinema.cinemaid)
+        FROM cinema
+        JLEFT JOIN movietheater ON cinema.cinemaid = movietheater.cinema_cinemaid
+LEFT JOIN movie_schedule ON movietheater.movie_theater_id = movie_schedule.movie_theater_id
+LEFT JOIN movie ON movie_schedule.movie_id = movie.movie_id
+        WHERE cinema.cinema_name LIKE CONCAT('%', :value, '%')
+           OR movietheater.movie_theater_name LIKE CONCAT('%', :value, '%')
+           OR movie.title LIKE CONCAT('%', :value, '%')
+        """
+    )
+    Page<Cinema> findCinemaByNameOrOther(@Param("value") String value, Pageable pageable);
 
     @Transactional
     @Modifying
