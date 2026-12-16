@@ -46,7 +46,7 @@ public class Adress {
     @Column(nullable = false)
     private String street;
 
-    @NotBlank(message = "Le numéro et la rue /avenue/ boulevard est obligatoire")
+    @NotBlank(message = "Le code postal est obligatoire")
     @Pattern(
             regexp = "^\\d{5}$",
             message = "il doit avoir 5 chiffres au code postal"
