@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Utilisateur" as User
+
+rectangle "Distopia" {
+  usecase "Consulter / rechercher\ndes cinémas" as UC_Cinema_List
+  usecase "Paginer les résultats\n(taille 2..11)" as UC_Paginate
+  usecase "Ajouter un cinéma" as UC_Cinema_Add
+  usecase "Modifier un cinéma" as UC_Cinema_Edit
+  usecase "Supprimer un cinéma" as UC_Cinema_Del
+
+  usecase "Consulter les adresses" as UC_Adress_List
+  usecase "Ajouter une adresse" as UC_Adress_Add
+  usecase "Modifier une adresse" as UC_Adress_Edit
+  usecase "Supprimer une adresse" as UC_Adress_Del
+
+  usecase "Consulter les films\nd'un cinéma" as UC_Movies_Cinema
+  usecase "Consulter les séances\nà venir d'un film" as UC_Schedules_Movie
+
+  usecase "Gérer un conflit /\ncontrainte d'intégrité" as UC_Error_Integrity
+
+  usecase "Réserver une place\n(évolution)" as UC_Book_Seat #line.dashed
+}
+
+User --> UC_Cinema_List
+User --> UC_Cinema_Add
+User --> UC_Cinema_Edit
+User --> UC_Cinema_Del
+
+User --> UC_Adress_List
+User --> UC_Adress_Add
+User --> UC_Adress_Edit
+User --> UC_Adress_Del
+
+User --> UC_Movies_Cinema
+User --> UC_Schedules_Movie
+User --> UC_Book_Seat
+
+UC_Cinema_List ..> UC_Paginate : <<include>>
+
+UC_Cinema_Del <.. UC_Error_Integrity : <<extend>>
+UC_Adress_Del <.. UC_Error_Integrity : <<extend>>
+@enduml
