@@ -15,10 +15,10 @@ import java.time.LocalDateTime;
 public interface MovieScheduleRepository extends JpaRepository<MovieSchedule, MovieScheduleId> {
 
     @Query(nativeQuery = true, value = "SELECT title, movie_length, schedule, " +
-            "movie_theater_name, cinema_name, city, postal_code, street FROM movie JOIN " +
+            "movie_theater_name, cinema_name, CONCAT(street, ' ', postal_code, ' ', city) FROM movie JOIN " +
             " movie_schedule ON movie.movie_id = movie_schedule.movie_id JOIN movietheater ON " +
             " movie_schedule.movie_theater_id = movietheater.movie_theater_id JOIN cinema ON " +
-            "cinema_cinemaid = cinemaid JOIN adress ON adress_address_id WHERE title = :movie AND " +
+            "cinema_cinemaid = cinemaid JOIN adress ON adress_address_id = adress.address_id WHERE title = :movie AND " +
             "schedule > current_timestamp")
     Page<Object> findMovieSchedule(@Param("movie") String movie, Pageable pageable);
 
