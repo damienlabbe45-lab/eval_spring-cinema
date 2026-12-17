@@ -17,6 +17,8 @@
             <a class="nav-link" th:if="${currentPage != 'add_cinema'}" th:href="@{/add_cinema}">ajouter cinémas</a>
             <a class="nav-link" th:if="${currentPage != 'adress'}" th:href="@{/adress}">adresse cinéma</a>
             <a class="nav-link" th:if="${currentPage != 'add_adress'}" th:href="@{/add_adress}">ajouter adresse cinéma</a>
+            <a class="nav-link" th:href="@{/movie}">films par cinéma</a>
+            <a class="nav-link" th:href="@{/movie_schedule}">séances par film</a>
         </div>
     </div>
 </nav>
