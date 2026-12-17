@@ -19,6 +19,12 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Classe principale de l'application Spring Boot **Distopia**.
+ * Configure le scan des packages ({@code controller}, {@code service}, {@code entities}, {@code dao}),
+ * charge les variables d'environnement depuis un fichier {@code .env} si présent et initialise
+ * un jeu de données de démonstration au démarrage via {@link CommandLineRunner}.
+ */
 @SpringBootApplication(scanBasePackages = {"com.example.tp_spring", "controller", "service"})
 @EntityScan(basePackages = "entities")
 @EnableJpaRepositories(basePackages = "dao")
@@ -30,6 +36,15 @@ public class TpSpringApplication implements CommandLineRunner {
     private final MovieTheaterRepository movieTheaterRepository;
     private final MovieScheduleRepository movieScheduleRepository;
 
+    /**
+     * Injecte les dépôts nécessaires à l'initialisation des données au démarrage.
+     *
+     * @param adressRepository       dépôt des adresses
+     * @param cinemaRepository       dépôt des cinémas
+     * @param movieRepository        dépôt des films
+     * @param movieTheaterRepository dépôt des salles de cinéma
+     * @param movieScheduleRepository dépôt des séances
+     */
     public TpSpringApplication(AdressRepository adressRepository,
                                CinemaRepository cinemaRepository,
                                MovieRepository movieRepository,
@@ -42,11 +57,20 @@ public class TpSpringApplication implements CommandLineRunner {
         this.movieScheduleRepository = movieScheduleRepository;
     }
 
+    /**
+     * Point d'entrée de l'application : charge le fichier {@code .env} puis démarre le contexte Spring Boot.
+     *
+     * @param args arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         loadDotEnv();
         SpringApplication.run(TpSpringApplication.class, args);
     }
 
+    /**
+     * Charge les paires clé/valeur d'un fichier {@code .env} dans les propriétés système
+     * si elles ne sont pas déjà définies dans l'environnement ou les propriétés système.
+     */
     private static void loadDotEnv() {
         List<Path> candidates = List.of(
                 Path.of(".env"),
@@ -82,6 +106,12 @@ public class TpSpringApplication implements CommandLineRunner {
         }
     }
 
+    /**
+     * Insère des données initiales (adresses, cinémas, films, salles et séances futures)
+     * au démarrage de l'application si elles ne sont pas déjà présentes.
+     *
+     * @param strings arguments passés à l'exécution de {@link CommandLineRunner}
+     */
     @Override
     public void run(String... strings) {
         adressRepository.insertAdress("Paris", "25 rue des ulcères", "75100");
@@ -121,7 +151,7 @@ public class TpSpringApplication implements CommandLineRunner {
         List<MovieTheater> theaters = movieTheaterRepository.findAll();
 
         if (!movies.isEmpty() && !theaters.isEmpty()) {
-            LocalDateTime baseSchedule = LocalDateTime.now().plusDays(20).withHour(26).withMinute(27).withSecond(0).withNano(0);
+            LocalDateTime baseSchedule = LocalDateTime.now().plusDays(20).withHour(22).withMinute(27).withSecond(0).withNano(0);
 
             for (int i = 0; i < movies.size(); i++) {
                 Movie movie = movies.get(i);
