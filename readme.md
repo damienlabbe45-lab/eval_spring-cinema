@@ -2,7 +2,7 @@
 
 ## requirements
 
-Ce projet a été fait avec Spring 4.2 avec java 17 et gradle. Les informations concernant la base de données sont dans un fichier ".env" qu'il faudra créer avec ces informations. La base de donnée est maria-db 11.7.1. Dans le fichier .env, il doit avoir la variable "motdepasse" contenant le mot de passe pour l'utilisateur de la base de données, la variable user contenant le nom d'utilisateur de la base de données et la variable url contenant la base de données et son type. 
+Ce projet a été fait avec Spring Boot 4.2 avec java 17 et gradle. Les informations concernant la base de données sont dans un fichier ".env" qu'il faudra créer avec ces informations. La base de donnée est maria-db 11.7.1. Dans le fichier .env, il doit avoir la variable "motdepasse" contenant le mot de passe pour l'utilisateur de la base de données, la variable user contenant le nom d'utilisateur de la base de données et la variable url contenant la base de données et son type. 
 
 ## comment utiliser l'application
 
