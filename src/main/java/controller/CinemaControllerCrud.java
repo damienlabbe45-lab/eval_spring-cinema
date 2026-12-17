@@ -14,13 +14,22 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import service.CinemaService;
 
+/**
+ * Contrôleur web gérant la création, la modification et la suppression des cinémas.
+ */
 @Controller
-public class CinemaControllerCrud extends CinemaBaseController{
+public class CinemaControllerCrud extends CinemaBaseController {
 
     public CinemaControllerCrud(CinemaService cinemaService) {
         super(cinemaService);
     }
 
+    /**
+     * Affiche le formulaire de création d'un cinéma avec la liste des adresses disponibles.
+     *
+     * @param model modèle Thymeleaf
+     * @return le nom de la vue {@code add_cinema}
+     */
     @GetMapping("/add_cinema")
     public String showAddCinemaForm(Model model) {
         model.addAttribute("cinema", new Cinema());
@@ -28,6 +37,16 @@ public class CinemaControllerCrud extends CinemaBaseController{
         return "add_cinema";
     }
 
+    /**
+     * Valide et enregistre un nouveau cinéma associé à une adresse existante.
+     *
+     * @param cinema             données du cinéma soumises
+     * @param bindingResult      résultat de validation Bean Validation
+     * @param addressId          identifiant de l'adresse sélectionnée
+     * @param redirectAttributes attributs flash en cas de redirection
+     * @param model              modèle Thymeleaf en cas de réaffichage du formulaire
+     * @return redirection vers {@code /cinema} ou réaffichage de {@code add_cinema}
+     */
     @PostMapping("/add_cinema")
     public String addCinema(@Valid @ModelAttribute("cinema") Cinema cinema,
                             BindingResult bindingResult,
@@ -60,6 +79,13 @@ public class CinemaControllerCrud extends CinemaBaseController{
         }
     }
 
+    /**
+     * Supprime un cinéma par son identifiant et prépare un message flash de succès ou d'erreur.
+     *
+     * @param cinemaId           identifiant du cinéma à supprimer
+     * @param redirectAttributes attributs flash pour le message de retour
+     * @return redirection vers {@code /cinema}
+     */
     @PostMapping("/delete_cinema")
     public String deleteCinema(@RequestParam("cinemaId") Long cinemaId,
                                RedirectAttributes redirectAttributes) {
@@ -80,6 +106,14 @@ public class CinemaControllerCrud extends CinemaBaseController{
         return "redirect:/cinema";
     }
 
+    /**
+     * Charge un cinéma existant pour affichage dans le formulaire d'édition.
+     *
+     * @param cinemaId           identifiant du cinéma à modifier
+     * @param model              modèle Thymeleaf
+     * @param redirectAttributes attributs flash si le cinéma est introuvable
+     * @return le nom de la vue {@code edit_cinema} ou une redirection vers {@code /cinema}
+     */
     @GetMapping("/edit_cinema")
     public String showEditCinemaForm(@RequestParam("cinemaId") Long cinemaId,
                                      Model model,
@@ -94,6 +128,17 @@ public class CinemaControllerCrud extends CinemaBaseController{
         return "edit_cinema";
     }
 
+    /**
+     * Valide et met à jour les informations d'un cinéma existant.
+     *
+     * @param cinemaId           identifiant optionnel du cinéma passé en paramètre
+     * @param cinema             données mises à jour du cinéma
+     * @param bindingResult      résultat de validation Bean Validation
+     * @param addressId          identifiant de l'adresse sélectionnée
+     * @param redirectAttributes attributs flash en cas de redirection
+     * @param model              modèle Thymeleaf en cas de réaffichage du formulaire
+     * @return redirection vers {@code /cinema} ou réaffichage de {@code edit_cinema}
+     */
     @PostMapping("/edit_cinema")
     public String updateCinema(@RequestParam(name = "cinemaId", required = false) Long cinemaId,
                                @Valid @ModelAttribute("cinema") Cinema cinema,

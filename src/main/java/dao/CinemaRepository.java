@@ -9,11 +9,37 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/**
+ * Dépôt d'accès aux données pour l'entité {@link Cinema}, incluant la recherche
+ * paginée multi-critères et des opérations SQL natives de création et mise à jour.
+ */
 public interface CinemaRepository extends JpaRepository<Cinema,Long> {
+
+    /**
+     * Recherche un cinéma à partir de son identifiant {@code cinemaID}.
+     *
+     * @param cinemaId identifiant du cinéma
+     * @return le {@link Cinema} correspondant ou {@code null} si introuvable
+     */
     Cinema findCinemaByCinemaID(long cinemaId);
 
+    /**
+     * Recherche paginée des cinémas situés dans une ville donnée.
+     *
+     * @param city     nom de la ville
+     * @param pageable paramètres de pagination et de tri
+     * @return une page de {@link Cinema}
+     */
     Page<Cinema> findByAdress_City(String city, Pageable pageable);
 
+    /**
+     * Recherche paginée et dédoublonnée des cinémas dont le nom, le nom d'une salle
+     * ou le titre d'un film programmé correspond au mot-clé fourni.
+     *
+     * @param value    mot-clé recherché
+     * @param pageable paramètres de pagination
+     * @return une page de {@link Cinema} correspondant au critère
+     */
     @Query(
             nativeQuery = true,
             value = """
@@ -39,16 +65,34 @@ LEFT JOIN movie ON movie_schedule.movie_id = movie.movie_id
     )
     Page<Cinema> findCinemaByNameOrOther(@Param("value") String value, Pageable pageable);
 
+    /**
+     * Supprime un cinéma à partir de son identifiant {@code cinemaID}.
+     *
+     * @param id identifiant du cinéma à supprimer
+     */
     @Transactional
     @Modifying
     void deleteCinemaByCinemaID(Long id);
 
+    /**
+     * Met à jour le nom et l'adresse associée d'un cinéma existant via SQL natif.
+     *
+     * @param id      identifiant du cinéma
+     * @param name    nouveau nom du cinéma
+     * @param address identifiant de la nouvelle adresse
+     */
     @Transactional
     @Modifying
     @Query(nativeQuery = true, value = "UPDATE cinema SET cinema_name = :name, " +
             "adress_address_id = :address WHERE cinemaid = :id")
     void updateCinema(@Param("id") long id, @Param("name") String name, @Param("address") long address);
 
+    /**
+     * Insère un nouveau cinéma en ignorant les doublons via {@code INSERT IGNORE}.
+     *
+     * @param name    nom du cinéma
+     * @param address identifiant de l'adresse associée
+     */
     @Transactional
     @Modifying
     @Query(nativeQuery = true, value = "INSERT IGNORE INTO cinema(cinema_name, " +
