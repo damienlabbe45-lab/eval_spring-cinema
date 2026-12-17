@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/common :: head('Distopia — Séances par film')}"></head>
+
+<body>
+<div th:replace="~{fragments/common_paginator :: flashMessages}"></div>
+<div th:replace="~{fragments/common :: navbar('films horaire')}"></div>
+
+<main class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Séances à venir par film</h1>
+    </div>
+
+    <form th:action="@{/movie_schedule}" method="get" class="row g-2 mb-4">
+        <div class="col-md-6">
+            <label for="movieTitle" class="form-label">Titre du film</label>
+            <input id="movieTitle"
+                   type="text"
+                   name="movie"
+                   class="form-control"
+                   placeholder="Ex. Inception..."
+                   th:value="${movie}">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+        </div>
+    </form>
+
+    <div th:if="${schedulePage != null}">
+        <div class="alert alert-info" th:if="${schedulePage.isEmpty()}">
+            Aucune séance à venir trouvée pour ce film.
+        </div>
+
+        <div class="table-responsive" th:if="${!schedulePage.isEmpty()}">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Film</th>
+                    <th>Durée (min)</th>
+                    <th>Horaire</th>
+                    <th>Salle</th>
+                    <th>Cinéma</th>
+                    <th>Adresse</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${schedulePage.content}">
+                    <td th:text="${row[0]}">Film</td>
+                    <td th:text="${row[1]}">Durée</td>
+                    <td th:text="${row[2]}">Horaire</td>
+                    <td th:text="${row[3]}">Salle</td>
+                    <td th:text="${row[4]}">Cinéma</td>
+                    <td th:text="${row[5]}">Adresse</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav th:if="${schedulePage.totalPages > 1}" aria-label="Pagination des séances">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${schedulePage.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/movie_schedule(movie=${movie}, page=${schedulePage.number - 1}, size=${size})}">
+                        Précédent
+                    </a>
+                </li>
+
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(0, schedulePage.totalPages - 1)}"
+                    th:classappend="${i == schedulePage.number} ? 'active'">
+                    <a class="page-link"
+                       th:href="@{/movie_schedule(movie=${movie}, page=${i}, size=${size})}"
+                       th:text="${i + 1}">1</a>
+                </li>
+
+                <li class="page-item" th:classappend="${schedulePage.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/movie_schedule(movie=${movie}, page=${schedulePage.number + 1}, size=${size})}">
+                        Suivant
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</main>
+
+</body>
+</html>
