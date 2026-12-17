@@ -7,8 +7,12 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+
 public interface MovieTheaterRepository extends JpaRepository<MovieTheater,Long> {
     MovieTheater findMovieTheaterByMovieTheaterId(long id);
+
+    List<MovieTheater> findAll();
 
     @Transactional
     @Modifying
@@ -26,6 +30,6 @@ public interface MovieTheaterRepository extends JpaRepository<MovieTheater,Long>
     @Transactional
     @Modifying
     @Query(nativeQuery = true, value = "INSERT IGNORE INTO movietheater(movie_theater_name, " +
-            "tnumber_of_seats, cinema_cinemaid) VALUES(:name, :number, :cine)")
+            "number_of_seats, cinema_cinemaid) VALUES(:name, :number, :cine)")
     void insertMovie(@Param("name") String name, @Param("number") int number, @Param("cine") long cine);
 }
