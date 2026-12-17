@@ -1,0 +1,23 @@
+@startuml
+autonumber
+actor "Utilisateur" as User
+participant "CinemaControllerDisplay" as Ctrl
+participant "CinemaService" as Svc
+participant "PaginatorApp" as Pag
+participant "CinemaRepository" as Repo
+database "MariaDB" as DB
+
+User -> Ctrl : GET /cinema?keyword=Toulouse&page=0
+Ctrl -> Ctrl : trim() sur keyword
+Ctrl -> Svc : findCinema("Toulouse", 0, size)
+Svc -> Pag : new PaginatorApp(0, 0, size)
+Svc -> Pag : navigate(pageable -> findCinemaByNameOrOther(...), 0, null)
+Pag -> Repo : findCinemaByNameOrOther("Toulouse", pageable)
+Repo -> DB : SELECT DISTINCT cinema.* ... LIMIT ... OFFSET ...
+DB --> Repo : lignes résultats
+Repo --> Pag : Page<Cinema>
+Pag -> Pag : ajuste la page si >= totalPages
+Pag --> Svc : Page<Cinema>
+Svc --> Ctrl : Page<Cinema>
+Ctrl --> User : vue "cinema" (listCinema, size, keyword)
+@enduml
