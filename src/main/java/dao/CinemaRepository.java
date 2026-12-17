@@ -29,7 +29,7 @@ ORDER BY cinema.cinemaid ASC""",
             countQuery = """
         SELECT COUNT(DISTINCT cinema.cinemaid)
         FROM cinema
-        JLEFT JOIN movietheater ON cinema.cinemaid = movietheater.cinema_cinemaid
+        LEFT JOIN movietheater ON cinema.cinemaid = movietheater.cinema_cinemaid
 LEFT JOIN movie_schedule ON movietheater.movie_theater_id = movie_schedule.movie_theater_id
 LEFT JOIN movie ON movie_schedule.movie_id = movie.movie_id
         WHERE cinema.cinema_name LIKE CONCAT('%', :value, '%')
