@@ -19,7 +19,6 @@ rectangle "Distopia" {
   usecase "Consulter les films\nd'un cinéma" as UC_Movies_Cinema
   usecase "Consulter les séances\nà venir d'un film" as UC_Schedules_Movie
 
-  usecase "Gérer un conflit /\ncontrainte d'intégrité" as UC_Error_Integrity
 
   usecase "Réserver une place\n(évolution)" as UC_Book_Seat #line.dashed
 }
@@ -40,6 +39,4 @@ User --> UC_Book_Seat
 
 UC_Cinema_List ..> UC_Paginate : <<include>>
 
-UC_Cinema_Del <.. UC_Error_Integrity : <<extend>>
-UC_Adress_Del <.. UC_Error_Integrity : <<extend>>
 @enduml
