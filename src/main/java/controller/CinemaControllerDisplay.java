@@ -52,12 +52,14 @@ public class CinemaControllerDisplay extends CinemaBaseController {
      * @param search  mot-clé de recherche courant
      * @return redirection vers {@code /cinema}
      */
-    @GetMapping("/update_size")
+    @GetMapping("/cinema_updatesize")
     public String updatesize(@RequestParam(name = "size", defaultValue = "5") int newSize,
                              @RequestParam(name = "keyword" , required =false, defaultValue = "") String search) {
         setSize(newSize);
         UriComponentsBuilder url = UriComponentsBuilder.fromPath("/cinema")
-                .queryParam("keyword", search);
+                .queryParam("size", this.size)
+                .queryParam("keyword", search)
+                .encode(java.nio.charset.StandardCharsets.UTF_8);
         return "redirect:" + url.build().toUriString();
     }
 
