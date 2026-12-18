@@ -36,9 +36,9 @@
     </div>
 </div>
 
-<div th:fragment="pageSizeForm">
+<div th:fragment="pageSizeForm(pageName, paramName, paramValue)">
     <!-- Taille de pagination -->
-    <form th:action="@{/update_size}" method="get" class="mb-3">
+    <form th:action="@{'/' + ${pageName} + '_updatesize'}" method="get" class="mb-3">
         <div class="input-group" style="max-width: 240px;">
             <label class="input-group-text" for="size">Taille (2..11)</label>
             <input id="size"
@@ -48,7 +48,7 @@
                    min="2"
                    max="11"
                    th:value="${size}">
-            <input type="hidden" name="keyword" th:value="${keyword}">
+            <input type="hidden" th:name="${paramName}" th:value="${paramValue}">
             <button type="submit" class="btn btn-secondary">OK</button>
         </div>
     </form>
