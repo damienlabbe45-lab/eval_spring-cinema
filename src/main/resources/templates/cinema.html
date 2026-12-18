@@ -28,7 +28,10 @@
             </thead>
             <tbody>
             <tr th:each="cinema : ${listCinema.content}">
-                <td th:text="${cinema.cinemaName}">Nom cinéma</td>
+                <td>
+                    <a th:href="@{/movie(name=${cinema.cinemaName})}"
+                       th:text="${cinema.cinemaName}">Nom cinéma</a>
+                </td>
                 <td th:text="${cinema.adress.toString()}">Adresse</td>
                 <td>
                     <a th:href="@{/edit_cinema(cinemaId=${cinema.cinemaID})}"
@@ -50,7 +53,7 @@
             </tbody>
         </table>
     </div>
-    <div th:replace="~{fragments/common_paginator :: pageSizeForm}"></div>
+    <div th:replace="~{fragments/common_paginator :: pageSizeForm('cinema', 'keyword', ${keyword})}"></div>
     <div class="alert alert-info" th:if="${listCinema == null or listCinema.isEmpty()}">
         Aucun cinéma trouvé.
     </div>
