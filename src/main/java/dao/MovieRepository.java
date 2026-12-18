@@ -34,6 +34,11 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
             "LEFT JOIN movie_schedule ON movie.movie_id = movie_schedule.movie_id " +
             "LEFT JOIN movietheater ON movie_schedule.movie_theater_id = movietheater.movie_theater_id " +
             "LEFT JOIN cinema ON movietheater.cinema_cinemaid = cinema.cinemaid " +
+            "WHERE cinema.cinema_name = :name",
+    countQuery = "SELECT DISTINCT movie.movie_id FROM movie " +
+            "LEFT JOIN movie_schedule ON movie.movie_id = movie_schedule.movie_id " +
+            "LEFT JOIN movietheater ON movie_schedule.movie_theater_id = movietheater.movie_theater_id " +
+            "LEFT JOIN cinema ON movietheater.cinema_cinemaid = cinema.cinemaid " +
             "WHERE cinema.cinema_name = :name")
     Page<Movie> findMovies(@Param("name") String name, Pageable pageable);
 
