@@ -57,6 +57,7 @@
             </table>
         </div>
 
+        <div th:replace="~{fragments/common_paginator :: pageSizeForm('movie_schedule', 'movie', ${movie})}"></div>
         <nav th:if="${schedulePage.totalPages > 1}" aria-label="Pagination des séances">
             <ul class="pagination">
                 <li class="page-item" th:classappend="${schedulePage.first} ? 'disabled'">
