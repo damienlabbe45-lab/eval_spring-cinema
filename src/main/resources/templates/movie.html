@@ -42,18 +42,21 @@
                 </thead>
                 <tbody>
                 <tr th:each="movie : ${moviesPage.content}">
-                    <td th:text="${movie.title}">Titre</td>
+                    <td>
+                        <a th:href="@{/movie_schedule(movie=${movie.title})}"
+                           th:text="${movie.title}">Titre</a>
+                    </td>
                     <td th:text="${movie.movieLength}">Durée</td>
                 </tr>
                 </tbody>
             </table>
         </div>
-
+        <div th:replace="~{fragments/common_paginator :: pageSizeForm('movie', 'name', ${name})}"></div>
         <nav th:if="${moviesPage.totalPages > 1}" aria-label="Pagination des films">
             <ul class="pagination">
                 <li class="page-item" th:classappend="${moviesPage.first} ? 'disabled'">
                     <a class="page-link"
-                       th:href="@{/movies_by_cinema(name=${name}, page=${moviesPage.number - 1}, size=${size})}">
+                       th:href="@{/movie(name=${name}, page=${moviesPage.number - 1}, size=${size})}">
                         Précédent
                     </a>
                 </li>
